@@ -9,6 +9,12 @@ Current commands:
 - `audio-to-mp3`
 - `files-to-format`
 
+Included video kit:
+
+- Remotion scaffold for how-to videos, marketing videos, and ads
+- Storyboards and narration drafts in `video/storyboards/`
+- FFmpeg fallback renderer when Remotion dependencies are unavailable
+
 The design goal is safety first:
 
 - Originals are kept by default.
@@ -78,6 +84,62 @@ Verify:
 videos-to-mp4 --help
 images-to-png --help
 audio-to-mp3 --help
+```
+
+## Create How-To, Marketing, and Ad Videos
+
+This repo includes a `video/` kit for generating product videos about the converter itself.
+
+Use it when you need:
+
+- A how-to walkthrough for `videos-to-mp4`, `images-to-png`, or `audio-to-mp3`
+- A marketing explainer for the converter workflow
+- A short square ad for social/product launch use
+
+### Remotion Workflow
+
+```bash
+cd video
+npm install
+npm run preview
+npm run render:howto
+npm run render:marketing
+npm run render:ad
+```
+
+Rendered MP4 files are saved in:
+
+```text
+video/out/
+```
+
+### FFmpeg Fallback
+
+If Remotion dependencies are not installed or you just need a quick MP4:
+
+```bash
+cd video
+bash scripts/render-ffmpeg-fallback.sh all
+```
+
+The fallback creates valid MP4 files for:
+
+- `howto`
+- `marketing`
+- `ad`
+
+### Video Integrity Check
+
+Verify rendered videos without playing them:
+
+```bash
+ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 video/out/universal-file-converter-howto.mp4
+```
+
+More details:
+
+```bash
+cat video/README.md
 ```
 
 ## Download and Install From Anywhere

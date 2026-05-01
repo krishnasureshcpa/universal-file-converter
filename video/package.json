@@ -1,0 +1,23 @@
+{
+  "name": "universal-file-converter-video-kit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Remotion video kit for Universal File Converter how-to, marketing, and ad videos.",
+  "scripts": {
+    "preview": "remotion studio src/Root.tsx",
+    "render:howto": "remotion render src/Root.tsx HowTo out/universal-file-converter-howto.mp4",
+    "render:marketing": "remotion render src/Root.tsx Marketing out/universal-file-converter-marketing.mp4",
+    "render:ad": "remotion render src/Root.tsx Ad out/universal-file-converter-ad.mp4",
+    "render:all": "npm run render:howto && npm run render:marketing && npm run render:ad",
+    "render:fallback": "bash scripts/render-ffmpeg-fallback.sh all"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "remotion": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
