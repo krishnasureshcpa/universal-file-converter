@@ -1,0 +1,6 @@
+.DS_Store
+.conversion-backups/
+*.tmp.*
+*.converted-*.mp4
+*.converted-*.png
+*.converted-*.mp3
